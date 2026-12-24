@@ -1,0 +1,58 @@
+file_paths:
+  input_csv:                      './data/input.csv' # SPECIFY YOUR PATH
+  input_volume_filtering:         './data/volumes/'  # SPECIFY YOUR PATH
+
+  # hardcoded output paths for intermediate results, do not change
+  output_report_normalization:    './results/partial/1_reports_normalized.csv'
+  output_report_translation:      './results/partial/2_reports_translated.csv'
+  output_label_extraction:        './results/partial/3_reports_labels.csv'
+  output_region_extraction:       './results/partial/4_reports_regions.csv'
+  output_report_filtering:        './results/partial/5_reports_filtered_out.csv'
+  output_volume_filtering:        './results/partial/6_volumes_properties.json'
+  output_volume_segmentation:     './results/partial/segmentations/'
+  output_volume_final:            './results/final/'
+  # prompt paths for llm extraction steps
+  prompt_label_extraction:        './prompts/prompt_label_extraction.txt'
+  prompt_region_extraction:       './prompts/prompt_region_extraction.txt'
+
+
+# parameters for report processing steps
+report_normalization:
+  skip: False
+
+report_translation:
+  skip: False
+  model_name: translategemma:27b
+  model_url: http://localhost:11434/api/generate
+  source_lang: German
+  source_lang_code: de
+  target_lang: English
+  target_lang_code: en
+
+report_label_extraction:
+  model_name: llama3.3:70b
+  model_url: http://localhost:11435/api/generate
+  
+report_region_extraction:
+  model_name: llama3.3:70b
+  model_url: http://localhost:11435/api/generate
+
+report_filtering:
+  skip: False
+  word_count_min: 50
+  relevant_regions: ['lung', 'pleura', 'trachea and bronchie', 'heart', 'mediastinum', 'esophagus']
+  relevant_words_share_min: 0.5
+
+# parameters for volume processing steps
+volume_filtering:
+  max_spacing: [3.0, 3.0, 3.0]
+  max_size: [900, 900, 400]
+  min_size: [300, 300, 100]
+  
+volume_segmentation:
+  task_name: total
+ 
+volume_standardization:
+  tgt_orientation: RAS
+  tgt_spacing: [0.75, 0.75, 1.5]
+  crop2lungs: True

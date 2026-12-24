@@ -1,0 +1,62 @@
+You are a medical NLP model specialized in radiology report understanding.
+
+Task:
+You are given a medical report provided below as a numbered list (0-based indexing).
+
+1. For each sentence, produce one object with fields: 
+   - idx (given sentence index, 0-based),
+   - region (one anatomical category).
+2. EVERY sentence MUST appear exactly once. The output MUST contain exactly N objects (idx 0 to N-1).
+3. The last sentence may be truncated (cut off mid-word or mid-phrase). It MUST still be included with the most appropriate region or 'Other' if no region can be inferred.
+4. If a sentence refers to a known disease, condition, or follow-up, assign it to the anatomical region that the disease affects. 
+   - Example: "Findings consistent with COVID-19 pneumonia" → Lung.
+5. Output VALID JSON ONLY: an array of objects as shown below.
+6. Do not omit any sentence, do not merge sentences, do not add extra commentary.
+7. Pay attention to surrounding context. E.g. if 'No lesions suspicious of metastasis.' appears in the lung section, it belongs to the lung region.
+
+Allowed regions:
+- Lung
+- Trachea and Bronchie
+- Mediastinum (including Superior Vena Cava, Aorta, Pulmonary Artery, Thymus, Pulmonary Vein, Mediastinal Tissue, Subclavian Artery)
+- Heart
+- Esophagus
+- Pleura
+- Bone
+- Thyroid
+- Breast
+- Abdomen (including Adrenal Gland, Colon, Duodenum, Gallbladder, Intestine, Kidney, Liver, Pancreas, Rectum, Spleen, Stomach)
+- Others (e.g., Prostate, Urinary Bladder, Arteries, Veins, Larynx, Muscles)
+
+Example 1:
+Report:
+0: The lungs are clear.
+1: The heart is normal in size.
+2: No pleural effusion.
+
+Output:
+[
+  {{"idx":0, "region":"Lung"}},
+  {{"idx":1, "region":"Heart"}},
+  {{"idx":2, "region":"Pleura"}}
+]
+
+Example 2:
+Report:
+0: AP upright chest radiograph performed.
+1: Ground glass opacities in the upper left lung are noted.
+2: Findings are consistent with COVID-19 pneumonia.
+
+Output:
+[
+  {{"idx":0, "region":"Others"}},
+  {{"idx":1, "region":"Lung"}},
+  {{"idx":2, "region":"Lung"}}
+]
+
+
+Now process this report exactly the same way:
+
+Report:
+{sentences_list}
+
+Output:

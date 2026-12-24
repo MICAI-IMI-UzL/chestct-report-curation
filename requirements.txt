@@ -1,0 +1,7 @@
+pandas==2.3.3
+tqdm==4.67.1
+nibabel==5.3.2
+SimpleITK==2.5.2
+numpy==2.3.3
+TotalSegmentator==2.11.0
+ollama==0.5.3
